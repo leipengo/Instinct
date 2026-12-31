@@ -1,0 +1,22 @@
+[
+  {
+    "activity": "一边看网页，一边记重点",
+    "task": "做一份摘录模板，把来源、重点和备注分开放",
+    "client": "Codex"
+  },
+  {
+    "activity": "来回对照两份资料",
+    "task": "做一张对照清单，让你一眼看出不同的地方",
+    "client": "Claude Code"
+  },
+  {
+    "activity": "把讨论内容整理成待办事项",
+    "task": "列好待办清单，留出负责人和完成时间",
+    "client": "Qoder"
+  },
+  {
+    "activity": "反复改几封相似的邮件",
+    "task": "写一份可重复用的邮件草稿，给称呼和日期留空",
+    "client": "WorkBuddy"
+  }
+]

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN" data-app="__APP__">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Bravo Lei">
+<meta name="copyright" content="Copyright (c) 2026 Bravo Lei">
+<!-- __LICENSE__ -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=4">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-__STYLE_HASH__'; script-src 'sha256-__SCRIPT_HASH__'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Instinct · AI 伴侣</title>
+<link rel="icon" href="data:image/png;base64,__IMAGE__">
+<style>__STYLE__</style>
+</head>
+<body data-page="choose">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+ <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 2v20m4.5-15v10M21 10v4"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24"><path d="m10 3 1.9 6.2L18 11l-6.1 2L10 19l-2-6-6-2 6-1.8L10 3Zm9 0v5m-2.5-2.5h5M19 15v5m-2.5-2.5h5"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M19 5l-1.4 1.4"/></symbol>
+ <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h7m5 0h4M4 17h4m5 0h7"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="10.5" cy="17" r="2.5"/></symbol>
+</svg>
+<div id="card">
+ <header id="top">
+  <div id="grip"><img id="logo" alt="" src="data:image/png;base64,__IMAGE__"><strong>Instinct</strong><span id="liteTag" class="lite">示例</span></div>
+  <button class="icon lite" id="theme" aria-label="切换明暗" title="切换明暗"><svg><use href="#i-sun"/></svg></button>
+  <button id="liteClient" class="lite ghost" aria-label="更换 AI" aria-expanded="false" aria-controls="liteClients"><span id="liteName"></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+  <span id="badge"></span>
+  <button id="close" class="icon" aria-label="关闭" title="关闭"><svg><use href="#i-close"/></svg></button>
+ </header>
+ <section id="choose" class="screen" hidden>
+  <div class="hero" id="homeHero">
+   <h1>重复的事，交给 AI</h1>
+   <p>开启一次，全天帮你留意重复操作。有需要时才提醒。</p>
+  </div>
+  <button class="well" id="adjust" aria-expanded="false" aria-controls="tune">
+   <span class="quick"><span id="quickTitle"></span><span id="quickScope"></span></span>
+   <span class="edit"><svg><use href="#i-tune"/></svg>调整</span>
+  </button>
+  <div id="tune" hidden>
+   <div class="row"><h1>按你的习惯来</h1><button id="defaults" class="ghost">恢复默认</button></div>
+  <div id="clients" role="group" aria-label="选择 AI">
+   <button data-client="codex" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-12-2 14"/></svg>Codex</button>
+   <button data-client="claude" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4M3.6 8.5l16.8 7M8.5 3.6l7 16.8M3.6 15.5l16.8-7M8.5 20.4l7-16.8"/></svg>Claude Code</button>
+   <button data-client="qoder" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.6"/><path d="m13 13 7 7"/></svg>Qoder</button>
+   <button data-client="workbuddy" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m3 6 4 12 5-10 5 10 4-12"/></svg>WorkBuddy</button>
+  </div>
+  <div class="row" id="support"><span class="fine" id="intro" role="status"></span><button id="open" class="ghost">打开</button><button id="probe" class="ghost">再试一次</button></div>
+  <p class="fine" id="buddyHint" hidden></p>
+  <div id="options">
+   <div class="row">
+    <label id="keysRow" class="check"><input type="checkbox" id="keys"><span id="keyLabel">有没有打字</span></label>
+    <label class="check"><input type="checkbox" id="changes"><span>剪贴板有没有变化</span></label>
+   </div>
+   <label id="windowsRow" class="check" hidden><input type="checkbox" id="windows"><span>窗口切换、移动和缩放</span></label>
+   <p class="fine" id="dataHint">只看有没有操作。不读按键、文字或剪贴板内容。</p>
+  </div>
+  </div>
+  <p class="fine" id="scope"></p>
+  <footer id="go"><button id="preview" class="bare">先看示例</button><button id="start" class="primary" disabled>一键开启</button></footer>
+  <footer id="back" hidden><span id="subnote" class="fine"></span><button id="adjustDone" class="primary">好了</button></footer>
+ </section>
+ <section id="stats" class="screen" hidden>
+  <div class="row"><h1 id="state">已开启</h1><span id="residentTag">全天常驻</span></div>
+  <p id="counts"></p>
+  <div class="well" id="switcher">
+   <div class="row"><b>换个 AI</b><button id="switchButton" class="ghost" aria-expanded="false">切换</button></div>
+   <div id="switchBody" hidden><p id="switchNote" class="fine">换好后重新开始看，之前的记录不会带过去。</p>
+   <div id="liveClients" role="group" aria-label="切换到"></div></div>
+  </div>
+  <p class="fine" id="hint" role="status"></p>
+  <div id="actions" class="row" hidden><button id="undo" class="ghost" hidden>恢复窗口原位</button><button id="reveal" class="ghost" hidden>查看上次的文件 ↗</button></div>
+  <footer><button class="bare warn" id="end">结束常驻</button><button class="soft" id="pause">暂停</button><button class="primary" id="fold">收起</button></footer>
+ </section>
+ <section id="offer" class="screen" hidden>
+  <div id="liteClients" class="lite" hidden role="group" aria-label="选择 AI"><button data-pick="codex">Codex</button><button data-pick="claude">Claude Code</button><button data-pick="qoder">Qoder</button><button data-pick="workbuddy">WorkBuddy</button></div>
+  <div><h1 id="activity"></h1><p id="evidence">我觉得这件事交给 <strong id="recommend"></strong> 会更好。</p></div>
+  <div class="question">
+   <div class="task"><svg><use href="#i-spark"/></svg><div id="question"></div></div>
+
+   <p class="fine" id="destination"></p>
+  </div>
+  <p id="consent" class="fine"></p>
+  <footer><button class="soft" id="dismiss">这次不用</button><button class="primary" id="take"><span id="takeText">一键授权</span><svg><use href="#i-arrow"/></svg></button></footer>
+  <div id="noLaunch" class="lite" hidden><p class="fine" id="openNote" role="status"></p><button id="copyTask" class="ghost">复制任务</button></div>
+ </section>
+ <section id="working" class="screen" hidden>
+  <div class="pulse"><svg><use href="#i-wave"/></svg></div>
+  <div><h1 id="workingTitle">正在准备</h1><p id="workingNote"></p></div>
+  <footer><button id="cancel" class="bare">停止这次</button><button id="background" class="primary">收起</button></footer>
+ </section>
+ <section id="ended" class="screen" hidden>
+  <div><h1 id="endTitle">已停止</h1><p id="endNote"></p></div>
+  <footer><button id="restart" class="soft">重新开始</button><button id="ack" class="primary">好</button></footer>
+ </section>
+ <div role="alert" id="toast" hidden></div>
+</div>
+<div id="replayDock" class="lite">
+ <span id="liteNote">只用示例，不查看你的电脑</span>
+ <div><button id="replay">换个例子</button></div>
+</div>
+<script>__SCRIPT__</script>
+</body>
+</html>
