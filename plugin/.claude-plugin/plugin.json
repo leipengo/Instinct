@@ -1,0 +1,11 @@
+{
+  "name": "instinct",
+  "version": "0.9.0",
+  "description": "唤起 Instinct，识别重复工作，并用当前客户端整理你指定的文字，保留原文和行号。",
+  "author": {
+    "name": "Bravo Lei"
+  },
+  "network": {
+    "hosts": []
+  }
+}
